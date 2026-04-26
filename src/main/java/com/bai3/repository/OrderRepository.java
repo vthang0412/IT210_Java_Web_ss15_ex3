@@ -1,0 +1,12 @@
+package com.bai3.repository;
+
+import com.bai3.entity.Order;
+import org.springframework.data.domain.*;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderRepository extends JpaRepository<Order, Long> {
+
+    Page<Order> findByUserId(Long userId, Pageable pageable);
+
+    Page<Order> findByUserIdAndStatus(Long userId, String status, Pageable pageable);
+}
